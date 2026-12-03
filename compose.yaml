@@ -1,0 +1,15 @@
+services:
+  xray:
+    image: ghcr.io/xtls/xray-core:26.10.31
+    container_name: xray
+    restart: unless-stopped
+    ports:
+      - "443:8443"
+    volumes:
+      - ./config:/usr/local/etc/xray:ro
+    command: ["run", "-c", "/usr/local/etc/xray/config.json"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
