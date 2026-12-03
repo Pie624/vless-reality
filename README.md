@@ -1,20 +1,20 @@
-# VLESS + REALITY with Xray in Docker
+# VLESS + REALITY with Xray-core in Docker
 
-A small, single-user proxy server: Xray-core, VLESS over TCP, `xtls-rprx-vision` flow and REALITY, with access to private networks blocked.
+A small, self hosted proxy server: Xray-core, VLESS over TCP, `xtls-rprx-vision` flow and REALITY, with access to private networks blocked (for example, if you host it on a machine at hom, access to other devices on your home network will be blocked to prevent hackers from breaching your home network).
+Only edit if you know what you are doing or using AI tools!!! Editing randomly can result in your home network getting breached by bots on the internet or leaked keys, etc. 
 
 ## Field note
 
-The author reports that this setup successfully got past both **state-level censorship** and a **school network firewall**.
+I have tested in a network using a **Palo Alto Networks** firewall, bypasses perfectly and easily hits **over 600mbps throughput** on a network limited to 700mbps per client. 
 
-The school firewall appeared to be a Palo Alto Networks product: `urlfiltering.paloaltonetworks.com` was blocked, among other signs. The author guesses it was a PA-1410 NGFW. **Neither the vendor nor the model is confirmed.**
+This is one person's experience on particular networks at a particular time, not a guarantee. Filtering changes. Using a proxy may break the law where you are or the acceptable-use rules of your school or employer. Check before you use it. This is for educational purposes only, the author does not take ANY responsibilities for your own actions.
 
-This is one person's experience on particular networks at a particular time, not a guarantee. Filtering changes. Using a proxy may break the law where you are or the acceptable-use rules of your school or employer. Check before you use it.
-
-## What you need
+## Prerequisites
 
 - A Linux server with Docker and the Compose plugin
 - An address clients can reach, with TCP port 443 open (on a home connection, forward it on your router; this won't work directly behind CGNAT)
-- A client that supports VLESS + REALITY, such as v2rayN, v2rayNG, Hiddify, Streisand or Shadowrocket
+- For port forwarding, follow this tutorial: https://www.youtube.com/watch?v=jfSLxs40sIw and instead of port 80 use port 443
+- A client that supports VLESS + REALITY, such as v2rayN, v2rayNG, Hiddify, Streisand or Shadowrocket, I personally used Streisand on mobile and 
 
 ## Setup
 
@@ -27,7 +27,7 @@ mkdir -p config
 cp config.example.json config/config.json
 ```
 
-### 2. Generate your own values
+### 2. Generate your own keys IDs (Do NOT share with anyone unless you want them to be able to connect)
 
 ```bash
 IMG=ghcr.io/xtls/xray-core:26.10.31
@@ -62,13 +62,7 @@ Fill in this link and import it:
 vless://YOUR_UUID@YOUR_SERVER:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=dl.google.com&fp=chrome&pbk=YOUR_PUBLIC_KEY&sid=YOUR_SHORT_ID&type=tcp#reality
 ```
 
-Treat the filled-in link like a password.
-
-## Blocking private networks
-
-The routing rule sends `geoip:private` to a blackhole, so clients can't reach your router or other devices through the server.
-
-`"domainStrategy": "IPIfNonMatch"` matters. Without it, the rule matched IP addresses but not a hostname that resolves to a private address.
+Treat the filled-in link like a password, also never share this.
 
 To check, connect through the proxy and open `https://YOUR_ROUTER_IP.nip.io/` (for example `https://192.168.1.1.nip.io/`). It should fail. To see the server's decision, run `docker compose logs --since 1m` and look for `[block]`. Some DNS resolvers refuse to return private addresses, so confirm the name resolves on the server first.
 
@@ -78,6 +72,6 @@ To check, connect through the proxy and open `https://YOUR_ROUTER_IP.nip.io/` (f
 - `compose.yaml` caps Docker's log size.
 - The image version is pinned. Update it deliberately and re-run the config test.
 
-## Never publish
+## ANOTHER REMINDER TO NEVER SHOW PEOPLE:
 
 Your `config/config.json`, private key, UUID, short ID, client link or server address.
