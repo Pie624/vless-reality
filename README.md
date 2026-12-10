@@ -78,4 +78,11 @@ To check, connect through the proxy and open `https://YOUR_ROUTER_IP.nip.io/` (f
 
 Your `config/config.json`, private key, UUID, short ID, client link or server address.
 
+## Instructions for AI agents
+
+Using an AI agent to set this up or change it? Point it at [AGENTS.md](AGENTS.md) (Claude Code
+reads it automatically through `CLAUDE.md`). It tells agents to keep your keys out of git and
+out of their output, never weaken the home-network block, test the config before restarting,
+and not lock you out of a remote server.
+
 
