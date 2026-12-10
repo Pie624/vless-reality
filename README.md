@@ -1,6 +1,6 @@
 # VLESS + REALITY with Xray-core in Docker
 
-A small, self hosted proxy server: Xray-core, VLESS over TCP, `xtls-rprx-vision` flow and REALITY, with access to private networks blocked (for example, if you host it on a machine at hom, access to other devices on your home network will be blocked to prevent hackers from breaching your home network).
+A small, self hosted proxy server: Xray-core, VLESS over TCP, `xtls-rprx-vision` flow and REALITY, with access to private networks blocked (for example, if you host it on a machine at home, access to other devices on your home network will be blocked to prevent attackers from breaching your home network).
 Only edit if you know what you are doing or using AI tools!!! Editing randomly can result in your home network getting breached by bots on the internet or leaked keys, etc. 
 
 You can connect to your server using my other project called Veil. It is a lightweight proxy client designed to look nice and also not be bloated and heavy with no browser, no Electron, and practically no CPU usage when idle. You can get Veil from here available for Windows only. https://github.com/Pie624/veil/tree/main
