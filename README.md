@@ -16,7 +16,7 @@ This is one person's experience on particular networks at a particular time, not
 - A Linux server with Docker and the Compose plugin
 - An address clients can reach, with TCP port 443 open (on a home connection, forward it on your router; this won't work directly behind CGNAT)
 - For port forwarding, follow this tutorial: https://www.youtube.com/watch?v=jfSLxs40sIw and instead of port 80 use port 443
-- A client that supports VLESS + REALITY, such as v2rayN, v2rayNG, Hiddify, Streisand or Shadowrocket, I personally used Streisand on mobile and 
+- A client that supports VLESS + REALITY, such as v2rayN, v2rayNG, Hiddify, Streisand or Shadowrocket, I personally used Streisand on mobile and Veil on PC
 
 ## Setup
 
